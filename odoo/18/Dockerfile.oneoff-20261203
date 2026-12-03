@@ -1,0 +1,5 @@
+# One-off image for T-2026-027 (option A, user's yes 2026-12-03):
+# prod image 18.0.20260831 unchanged, plus the library that opens
+# password-protected bank statements. No other change (same user, entrypoint).
+FROM ghcr.io/salamsoft-tech/odoo:18.0.20260831@sha256:2731b34082a84edf3d97bdf11b5cecf1f3b1ff53d45cd93b402f5ae544e4f7d6
+RUN pip3 install --no-cache-dir --break-system-packages msoffcrypto-tool==6.1.0 olefile==0.47
