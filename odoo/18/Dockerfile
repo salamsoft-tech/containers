@@ -46,7 +46,7 @@ RUN apt-get update && \
     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb
 
 ENV ODOO_VERSION 18.0
-ARG ODOO_RELEASE=20260728
+ARG ODOO_RELEASE=20260731
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb \
     && apt-get update \
     && apt-get -y install --no-install-recommends ./odoo.deb \
@@ -60,6 +60,14 @@ RUN pip3 install --upgrade --break-system-packages \
     phonenumbers \
     reportlab \
     python-barcode
+
+# Opens password-protected bank statements (KTB) for bac_bank_statement_import.
+# Pinned to what the sample env runs. Its own layer, so the unpinned list above
+# keeps its cache; cryptography comes from Ubuntu (41.x, satisfies >=39) and is
+# left as it is.
+RUN pip3 install --break-system-packages \
+    msoffcrypto-tool==6.1.0 \
+    olefile==0.47
 
 RUN mkdir -p /opt/oca-addons && cd /opt/oca-addons && \
     OCA_REPOS=( \
